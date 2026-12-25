@@ -35,7 +35,8 @@ wss.on('connection', ws => {
     if (!ws.allowed) return send(ws, { type: 'error', reason: 'handshake' });
 
     if (m.type === 'hello' && !ws.chatName) {
-      const base = nameOk(m.name) ? m.name : 'Player';
+      // Only the first letter is ever shown to others; the full name is not kept.
+      const base = nameOk(m.name) ? m.name[0].toUpperCase() : 'P';
       let name = base;
       for (let i = 2; online().includes(name); i++) name = base + i;
       ws.chatName = name;
